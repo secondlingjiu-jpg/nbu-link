@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #eef3fa;
+  --bg-mesh-1: rgba(0, 122, 255, 0.16);
+  --bg-mesh-2: rgba(94, 92, 230, 0.14);
+  --bg-mesh-3: rgba(50, 173, 230, 0.16);
+  --bg-mesh-4: rgba(52, 199, 89, 0.10);
+
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.40);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-rim: rgba(15, 23, 42, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.88);
+  --glass-shadow: 0 12px 36px -10px rgba(15, 23, 42, 0.10), 0 2px 10px -2px rgba(15, 23, 42, 0.05);
+  --glass-shadow-hover: 0 22px 48px -14px rgba(15, 23, 42, 0.16), 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+
+  --apple-blue: #007aff;
+  --apple-blue-hover: #0066d6;
+  --apple-green: #34c759;
+  --apple-orange: #ff9500;
+  --apple-pink: #ff2d55;
+  --apple-purple: #af52de;
+}
+
+.dark {
+  --bg-canvas: #070b14;
+  --bg-mesh-1: rgba(10, 132, 255, 0.24);
+  --bg-mesh-2: rgba(94, 92, 230, 0.22);
+  --bg-mesh-3: rgba(64, 200, 224, 0.16);
+  --bg-mesh-4: rgba(48, 209, 88, 0.12);
+
+  --glass-bg: rgba(24, 31, 46, 0.56);
+  --glass-bg-strong: rgba(28, 36, 54, 0.80);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-rim: rgba(255, 255, 255, 0.09);
+  --glass-highlight: rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 18px 46px -12px rgba(0, 0, 0, 0.52), 0 2px 10px -2px rgba(0, 0, 0, 0.30);
+  --glass-shadow-hover: 0 28px 60px -12px rgba(0, 0, 0, 0.68), 0 6px 20px -4px rgba(10, 132, 255, 0.16);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+
+  --apple-blue: #0a84ff;
+  --apple-blue-hover: #2d96ff;
+  --apple-green: #30d158;
+  --apple-orange: #ff9f0a;
+  --apple-pink: #ff375f;
+  --apple-purple: #bf5af2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.spatial-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(64rem 42rem at 8% 6%, var(--bg-mesh-1), transparent 62%),
+    radial-gradient(56rem 40rem at 92% 10%, var(--bg-mesh-2), transparent 60%),
+    radial-gradient(52rem 38rem at 76% 88%, var(--bg-mesh-3), transparent 62%),
+    radial-gradient(46rem 34rem at 16% 86%, var(--bg-mesh-4), transparent 60%),
+    var(--bg-canvas);
+}
+
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 0 0 1px var(--glass-rim),
+    var(--glass-shadow);
+}
+
+.liquid-glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(36px) saturate(195%);
+  -webkit-backdrop-filter: blur(36px) saturate(195%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 0 0 1px var(--glass-rim),
+    var(--glass-shadow);
+}
+
+.liquid-glass-subtle {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-rim);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+}
+
+.liquid-glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 0 0 1px var(--glass-rim),
+    var(--glass-shadow);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.liquid-glass-card:hover {
+  transform: translateY(-4px) scale(1.006);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 0 0 1px var(--glass-rim),
+    var(--glass-shadow-hover);
+}
+
+.apple-btn-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--apple-blue) 92%, white), var(--apple-blue));
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 20px -6px color-mix(in srgb, var(--apple-blue) 58%, transparent);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+
+.apple-btn-primary:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.apple-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.apple-input {
+  background: var(--glass-bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-rim);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.apple-input:focus {
+  outline: none;
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apple-blue) 22%, transparent);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.32);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.52);
+}
